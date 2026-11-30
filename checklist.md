@@ -45,4 +45,4 @@
 
 - [x] Criadas as branches `backup/pre-implementacao-20261130` e `integracao/projeto-final`; a `main` original foi preservada.
 - [x] Nome e e-mail Git definidos apenas localmente neste repositório. A API associa o e-mail histórico da Sofia à conta; a lista privada de e-mails verificados não foi consultável pelo token do GitHub CLI disponível.
-- [ ] Commits organizados por etapa e validação final registrados ao concluir a documentação.
+- [x] Commits separados por código/qualidade, MySQL/GTID e documentação, todos na branch `integracao/projeto-final` e atribuídos localmente a Sofia.
