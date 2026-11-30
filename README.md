@@ -18,7 +18,15 @@ Aplicação de cadastro de pessoas em Python, desenvolvida para praticar modular
 
 - Python 3.14 (validado com Python 3.14.7).
 - Docker Desktop com o daemon em execução.
-- Chrome para executar os scripts Selenium.
+
+## Organização do repositório
+
+- `src/`: aplicação, entidade Pessoa e contratos/implementações dos repositórios.
+- `tests/`: testes automatizados e teste de integração MySQL opt-in.
+- `infra/`: Docker Compose e scripts de inicialização dos servidores MySQL.
+- `docs/`: diário e evidências desta conclusão.
+- `.pylintrc`, `.pre-commit-config.yaml`, `pytest.ini` e `requirements.txt`: configurações e dependências das ferramentas de qualidade.
+- `README.md`, `CONTRIBUTING.md` e `checklist.md`: execução, colaboração e situação dos requisitos.
 
 ## Preparar o ambiente Python
 
@@ -80,29 +88,23 @@ docker compose --env-file .env --project-directory . -p sofia-gqs -f infra/compo
 
 Confirme `Replica_IO_Running: Yes`, `Replica_SQL_Running: Yes` e `Auto_Position: 1`. A validação de persistência reinicia os containers da Sofia e consulta o registro sintético nos dois servidores; não remove os volumes.
 
-## Selenium: escopo dos scripts existentes
+## Escopo das automações independentes
 
-Os scripts `selenium_login_valido.py` e `selenium_login_invalido.py` automatizam o formulário de demonstração em `the-internet.herokuapp.com/login`; `test_selenium.py` apenas lê o título de `google.com`. Eles não exercitam a interface do cadastro, que é uma aplicação de terminal.
-
-```powershell
-python selenium_login_valido.py
-python selenium_login_invalido.py
-python test_selenium.py
-```
+O enunciado final exclui os exercícios independentes de Selenium do escopo desta entrega. Os scripts já existentes são preservados como artefatos anteriores, mas não testam o Cadastro de Pessoas e não são requisito de validação do projeto. Apache JMeter também não consta entre os requisitos finais; nenhum teste ou resultado JMeter é declarado.
 
 ## Resultados desta validação
 
-Os resultados observados nesta conclusão estão registrados em [docs/evidencias/validacao-final.md](./docs/evidencias/validacao-final.md). Incluem Pytest, Pylint, Radon, pre-commit, os cenários Selenium, os estados reais da réplica e a persistência após reiniciar os serviços.
+Os resultados observados nesta conclusão estão registrados em [docs/evidencias/validacao-final.md](./docs/evidencias/validacao-final.md). Incluem Pytest, Pylint, Radon, pre-commit, os estados reais da réplica e a persistência após reiniciar os serviços. Os resultados Selenium são mantidos apenas como registro suplementar de exercícios fora do escopo final.
 
 ## Colaboração e histórico
 
-- [PR #1 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/1): repositório em memória, autoria de Sofia.
-- [PR #2 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/2): persistência MySQL, autoria de Fabiana Lorensoni e integração na `main`.
-- [PR #3 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/3): atualização de qualidade e documentação, autoria de Sofia.
-- [PR #1 no repositório de Fabiana](https://github.com/fabilorensoni/gqs-cadastro-pessoas/pull/1): contribuição de Sofia revisada e aprovada por Fabiana no GitHub.
+- [PR #1 de Sofia no repositório de Fabiana](https://github.com/fabilorensoni/gqs-cadastro-pessoas/pull/1): contribuição enviada a partir do repositório/fork de Sofia, revisada e aprovada por Fabiana e integrada em 11/11/2026.
+- [PR #1 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/1): implementação em memória, autoria de Sofia, integrada em 12/11/2026; sem reviews registradas.
+- [PR #2 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/2): persistência MySQL, autoria de Fabiana Lorensoni, integrada em 12/11/2026; sem reviews registradas nesse PR.
+- [PR #3 no repositório da Sofia](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/pull/3): atualização de qualidade e documentação, autoria de Sofia, integrada em 30/11/2026.
 
-Os commits originais e suas datas/autorias foram preservados. Os registros históricos de Fabiana e do professor Juliano não são atribuídos a Sofia. O Git disponível não comprova atividade individual da Sofia em cada uma das 17 semanas letivas; o diário registra somente o trabalho efetivamente realizado nesta conclusão.
+Os commits originais e suas datas/autorias foram preservados. Os registros históricos de Fabiana e do professor Juliano não são atribuídos a Sofia. O requisito de um commit próprio em cada uma das 17 semanas não é comprovado: as alterações individuais verificáveis de Sofia no histórico disponível estão datadas em 11/11 e 30/11/2026, sem evidência para as 17 semanas. Nenhuma atividade foi retrodatada ou inventada; veja o [checklist](./checklist.md).
 
-## JMeter e enunciado oficial
+## Estado da entrega
 
-O repositório menciona Apache JMeter como atividade de desempenho prevista, mas não contém plano JMeter nem o enunciado oficial da disciplina. A aplicabilidade e os critérios exigidos não podem ser confirmados sem esse documento; nenhum resultado JMeter é declarado.
+As alterações desta conclusão estão na branch local `integracao/projeto-final`; ela ainda não foi enviada ao GitHub e, portanto, não aparece no repositório remoto. O relatório técnico em PDF é uma entrega obrigatória, mas permanece pendente até o recebimento do modelo visual solicitado. O [checklist final](./checklist.md) diferencia itens atendidos, não comprovados e pendentes.

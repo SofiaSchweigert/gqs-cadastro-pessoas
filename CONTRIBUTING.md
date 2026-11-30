@@ -22,7 +22,11 @@ git config --local user.email
 git status --short --branch
 ```
 
-Use branches específicas, mensagens descritivas e commits separados para mudanças de código, infraestrutura e documentação. Preserve autores e datas dos commits existentes.
+Use uma branch por alteração (`feat/`, `fix/`, `refactor/` ou `docs/`) e mensagens no padrão `<tipo>: <descrição>`, por exemplo `test: cobre alteração de pessoas` ou `docs: atualiza instruções de execução`. Separe alterações de código, infraestrutura e documentação quando forem etapas independentes. Preserve autores e datas dos commits existentes; nunca crie commits retroativos ou artificiais.
+
+## Colaboração e Pull Requests
+
+Para contribuições colaborativas, trabalhe em fork ou no fluxo de branches definido para a atividade. Abra um Pull Request para a branch de integração, descrevendo o objetivo, os arquivos afetados e as verificações executadas. Solicite revisão, responda aos apontamentos e integre a mudança somente após a aprovação aplicável. Não atribua a si alterações de colegas, nem contabilize commits herdados como contribuição própria.
 
 ## Verificações antes do commit
 
@@ -46,7 +50,7 @@ python -m pytest -m integration -s -v
 Remove-Item Env:RUN_MYSQL_INTEGRATION
 ```
 
-Os scripts Selenium fazem requisições ao Google e ao site público de demonstração `the-internet.herokuapp.com`; eles não testam o cadastro de terminal e não são executados automaticamente pelo conjunto unitário.
+Os exercícios independentes de Selenium existentes não integram a entrega final segundo o enunciado. Eles não testam o cadastro de terminal e não são executados automaticamente pelo conjunto unitário. Apache JMeter não é um requisito expresso no enunciado final.
 
 ## MySQL e Docker
 

@@ -8,7 +8,15 @@
 - Corrigi os achados existentes do Pylint, alinhei os nomes dos métodos ao padrão Python, validei dados cadastrais e ampliei os testes unitários. A última execução reportou 10,00/10 e 31 testes unitários aprovados.
 - Configurei serviços MySQL identificados como `sofia-gqs-*`, com portas 3311/3312, rede e volumes exclusivos. As senhas foram geradas localmente e mantidas no `.env` ignorado pelo Git.
 - Configurei replicação GTID com auto-position. Um registro sintético foi inserido, consultado e alterado; a cópia alterada chegou à réplica. Depois reiniciei somente os dois containers da Sofia e confirmei o registro nos dois servidores e a retomada dos threads. O container do Kauã continuou em execução.
-- Executei os três scripts Selenium existentes. Dois validaram o login válido/inválido no site público de demonstração e o terceiro obteve o título do Google; esses scripts não testam a aplicação de terminal.
-- Atualizei README, CONTRIBUTING e checklist. A aplicabilidade do JMeter permanece pendente do enunciado oficial, ausente do repositório e não fornecido nesta etapa. Não gerei PDF.
+- Executei os três scripts Selenium existentes. Dois validaram o login válido/inválido no site público de demonstração e o terceiro obteve o título do Google; esses scripts não testam a aplicação de terminal e não integram os requisitos da entrega final.
+- Não gerei PDF, conforme solicitado, e aguardava o modelo visual.
 
 Esta entrada descreve somente o trabalho realizado nesta sessão; não é evidência retroativa das 17 semanas letivas.
+
+## 2026-11-30 — confronto com a atualização final do enunciado
+
+- Localizei e li integralmente o enunciado oficial, incluindo a atualização final das seções 9 a 19. O arquivo estava em `C:\Users\Usuário\Downloads`, fora da raiz do repositório.
+- Confirmei que Selenium está explicitamente fora do escopo final e que JMeter não está listado como requisito obrigatório. A replicação GTID permanece documentada como evidência adicional.
+- Consultei os PRs no GitHub. A contribuição de Sofia no PR #1 do repositório de Fabiana tem revisão `APPROVED` por Fabiana e foi integrada; o PR #2 de Fabiana no repositório da Sofia foi integrado sem reviews registradas.
+- Comparei o requisito de um commit próprio em cada uma das 17 semanas com o histórico observável. A branch local tem nove commits individuais de Sofia em duas datas (11/11 e 30/11/2026), sem evidência para as 17 semanas. Não criei commits retroativos nem alterei o histórico.
+- Atualizei README, CONTRIBUTING, checklist e evidências para registrar conformidades, exclusões de escopo e pendências. A branch final continua local e o PDF permanece aguardando o modelo visual.

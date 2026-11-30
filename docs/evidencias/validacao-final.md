@@ -53,6 +53,8 @@ O container `atividade_refatoracao_kaua-mysql-1` permaneceu em execução, publi
 
 ## Selenium existente
 
+Os scripts Selenium foram executados como artefatos de exercícios independentes já presentes no repositório. A atualização final do enunciado exclui esses exercícios do escopo da entrega; os resultados abaixo são apenas suplementares e não são usados para comprovar requisito do Cadastro de Pessoas.
+
 | Script | Resultado |
 |---|---|
 | `selenium_login_valido.py` | `CT-001 APROVADO`; login válido no site público de demonstração |
@@ -61,10 +63,11 @@ O container `atividade_refatoracao_kaua-mysql-1` permaneceu em execução, publi
 
 Esses scripts não automatizam a aplicação de cadastro, que é executada em terminal.
 
-## Colaboração e itens não comprováveis
+## Enunciado oficial, colaboração e itens não comprováveis
 
-- `SofiaSchweigert/gqs-cadastro-pessoas#2`: PR de Fabiana para persistência MySQL, integrado na `main`; sem review ou comentário registrado nesse PR.
-- `fabilorensoni/gqs-cadastro-pessoas#1`: PR de Sofia no repositório de Fabiana; revisão `APPROVED` por `fabilorensoni` em 11/11/2026.
-- O repositório não contém o enunciado oficial do Projeto Integrador. A citação de JMeter no README antigo como atividade “prevista” não demonstra que o requisito seja obrigatório; nenhum plano ou resultado JMeter foi criado.
-- Os commits disponíveis não comprovam atividade individual da Sofia em cada uma das 17 semanas letivas. Nenhuma atividade ou evidência foi retrodatada.
+- O enunciado completo foi consultado em `C:\Users\Usuário\Downloads\Enunciado_Oficial_Projeto_Integrador_GQS.md`; não está dentro da raiz do repositório. Sua atualização final exclui Selenium da entrega e não lista JMeter como requisito obrigatório.
+- `SofiaSchweigert/gqs-cadastro-pessoas#2`: PR de Fabiana para persistência MySQL, integrado na `main`; sem reviews registradas nesse PR.
+- `fabilorensoni/gqs-cadastro-pessoas#1`: PR de Sofia enviado a partir do repositório/fork de Sofia, integrado em 11/11/2026 e revisado `APPROVED` por `fabilorensoni`.
+- Antes desta atualização documental, a branch local continha nove commits individuais não-merge de Sofia, datados em 11/11 e 30/11/2026. Os commits documentais desta revisão também são de 30/11 e não suprem as semanas sem evidência; nenhum registro foi retrodatado e nenhuma contribuição de colegas ou docente foi contabilizada como própria.
+- Os quatro commits da conclusão técnica ainda não aparecem em branch remota; nenhuma operação de push foi realizada.
 - Nenhum relatório PDF foi gerado.

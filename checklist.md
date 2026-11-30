@@ -1,48 +1,81 @@
-# Checklist de conclusão do Projeto Integrador
+# Checklist final — enunciado oficial, seções 9–19
 
-## Implementação e qualidade
+Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontrado em `C:\Users\Usuário\Downloads` (fora da raiz e do índice do repositório). Estados refletem o repositório local e evidências consultadas; `[ ]` identifica requisito não comprovado ou entrega ainda pendente, não uma atividade presumida.
 
-- [x] Modularização, classes e contrato comum de repositório.
-- [x] Cadastro, consulta, alteração, listagem e análises existentes.
-- [x] Validação de nome, idade e formato básico de e-mail; entrada numérica inválida solicita nova entrada.
-- [x] Repositório em memória e repositório MySQL com parâmetros de conexão configuráveis.
-- [x] Pytest cobre operações, entradas inválidas, limites de faixa etária e saídas das análises.
-- [x] Pylint executado em `src`, sem desabilitar verificações; resultado medido: 10,00/10.
-- [x] `fail-under=10` configurado no `.pylintrc`.
-- [x] Radon executado: complexidade média A; índice de manutenibilidade A em todos os módulos.
-- [x] Configuração do pre-commit validada; execução real dos hooks registrada em `docs/evidencias/validacao-final.md`.
+## 9. Escopo obrigatório
 
-## Selenium e desempenho
+- [x] Cadastro de Pessoas modularizado, com funções, classes, responsabilidades separadas e funcionalidades de cadastro, consulta, alteração, listagem e análise.
+- [x] RADON, Pylint, pre-commit e PyTest configurados e executados; resultados reproduzíveis registrados em `docs/evidencias/validacao-final.md`.
+- [x] DAO/repositórios em memória e MySQL, Docker Compose e replicação MySQL configurados; replicação GTID documentada como evidência adicional.
+- [x] Git/GitHub, branches, integração e colaboração evidenciados por histórico e PRs existentes.
+- [x] Selenium explicitamente excluído do escopo da entrega final; os scripts anteriores permanecem no repositório, mas não são critério de atendimento.
+- [x] JMeter não aparece como requisito obrigatório no enunciado final. Nenhum plano ou resultado JMeter é alegado.
 
-- [x] Cenário de login válido executado contra o site de demonstração e aprovado.
-- [x] Cenário de senha inválida executado contra o site de demonstração e aprovado.
-- [x] Smoke test existente do Google executado; o título esperado foi obtido.
-- [x] Escopo Selenium documentado: os scripts atuais não automatizam a interface de cadastro, que é de terminal.
-- [ ] Confirmar os requisitos com o enunciado oficial, que não está versionado nem foi fornecido nesta etapa.
-- [ ] Determinar se JMeter é obrigatório; o repositório apenas o cita como atividade prevista e não contém plano ou resultados. Não declarar teste de desempenho realizado.
+## 10. Histórico semanal de commits — NÃO ATENDIDO
 
-## MySQL e isolamento
+- [ ] Mínimo de um commit próprio em cada uma das 17 semanas letivas.
+- Evidência observável antes desta atualização documental: a branch local continha nove commits individuais não-merge de Sofia: cinco históricos (um datado de 11/11/2026 e quatro de 30/11/2026) e quatro da conclusão técnica, todos em 30/11/2026. Os commits documentais desta revisão também são datados de 30/11/2026 e não comprovam semanas anteriores. Não há evidência no histórico disponível para 17 semanas distintas.
+- Commits de Fabiana, do professor Juliano e merges de integração não foram contabilizados como commits próprios de atividade semanal.
+- O requisito não pode ser corrigido honestamente após o período letivo por commits retroativos ou artificiais. Nenhum histórico foi reescrito.
 
-- [x] Portas 3311 e 3312 verificadas antes de iniciar os serviços; usadas somente pelos containers nomeados da Sofia.
-- [x] Containers, rede e volumes da Sofia são separados dos recursos do Kauã; seus serviços publicam apenas em loopback.
-- [x] Credenciais aleatórias da Sofia mantidas somente em `.env`, ignorado pelo Git; nenhuma senha é registrada neste checklist.
-- [x] Aplicação alinhada à porta 3311; Compose configura principal 3311 e réplica 3312.
-- [x] GTID e auto-position configurados; `Replica_IO_Running=Yes`, `Replica_SQL_Running=Yes`, `Auto_Position=1`, atraso observado 0.
-- [x] Cadastro, consulta e alteração de registro sintético verificados no principal e na réplica.
-- [x] Os containers da Sofia foram reiniciados sem remoção de volumes; o registro alterado continuou consultável nos dois servidores.
-- [x] O container do Kauã permaneceu em execução e não foi parado, reiniciado, alterado ou removido.
+## 11. Organização profissional
 
-## Documentação, colaboração e histórico
+- [x] Código-fonte, testes, infraestrutura, documentação, dependências e configurações estão separados em diretórios/arquivos próprios.
+- [x] `.gitignore` exclui `.venv/`, caches e `.env`; credenciais locais não são versionadas.
+- [x] Estão presentes `README.md`, `CONTRIBUTING.md`, `.pylintrc`, `.pre-commit-config.yaml`, `pytest.ini`, `requirements.txt` e Compose em `infra/`.
 
-- [x] README, CONTRIBUTING e este checklist atualizados.
-- [x] Diário de desenvolvimento e evidências dos resultados reais adicionados em `docs/`.
-- [x] Colaboração documentada por PRs existentes; revisão APPROVED de Fabiana identificada no PR #1 do repositório dela. PR #2 no repositório da Sofia não tem reviews registradas.
-- [x] Histórico anterior mantido; contribuições de Fabiana e do professor Juliano não foram atribuídas à Sofia.
-- [ ] A atividade individual da Sofia em cada uma das 17 semanas letivas não é demonstrada pelo histórico Git disponível; não foram criados registros retroativos.
-- [ ] Gerar PDF somente após receber e seguir o modelo visual solicitado.
+## 12. Documentação
 
-## Identidade e commits
+- [x] README identifica o projeto, funcionalidades, diretórios, tecnologias, preparação, execução, Docker/MySQL, testes e práticas de qualidade.
+- [x] CONTRIBUTING descreve ambiente, verificações, padrões de commits, branches, Pull Requests, revisão e integração.
+- [x] Configurações e finalidade das ferramentas estão descritas; evidências registram as execuções reais.
 
-- [x] Criadas as branches `backup/pre-implementacao-20261130` e `integracao/projeto-final`; a `main` original foi preservada.
-- [x] Nome e e-mail Git definidos apenas localmente neste repositório. A API associa o e-mail histórico da Sofia à conta; a lista privada de e-mails verificados não foi consultável pelo token do GitHub CLI disponível.
-- [x] Commits separados por código/qualidade, MySQL/GTID e documentação, todos na branch `integracao/projeto-final` e atribuídos localmente a Sofia.
+## 13. Colaboração entre estudantes
+
+- [x] PR #1 no repositório `fabilorensoni/gqs-cadastro-pessoas`: Sofia contribuiu a partir de seu repositório/fork; Fabiana registrou `APPROVED` em 11/11/2026 e o PR foi integrado.
+- [x] PR #2 no repositório `SofiaSchweigert/gqs-cadastro-pessoas`: contribuição de Fabiana para MySQL integrada em 12/11/2026. Esse PR não tem reviews registradas.
+- [x] PRs e resultados foram consultados no GitHub. A colaboração anterior comprovada não precisa ser repetida.
+
+## 14. Gerência de configuração e rastreabilidade
+
+- [x] Histórico original, autores e datas foram preservados; alterações de Sofia são distinguidas das contribuições de colegas e docente.
+- [x] `main` e `backup/pre-implementacao-20261130` permanecem no baseline `60a435e`; as alterações desta conclusão estão separadas em `integracao/projeto-final`.
+- [x] Commits e PRs anteriores estão relacionados à implementação e às evidências.
+- [ ] Os quatro commits desta conclusão ainda não foram publicados no GitHub; a branch de integração não aparece entre as branches remotas.
+
+## 15. Funcionamento e reprodutibilidade
+
+- [x] PyTest padrão: 31 aprovados, 1 ignorado (integração MySQL opt-in).
+- [x] Integração MySQL ao vivo: 1 aprovado, incluindo inserção, consulta, alteração e leitura da réplica.
+- [x] Pylint: 10,00/10 com `fail-under=10`; Radon: média de complexidade A e MI A em todos os módulos; pre-commit aprovado.
+- [x] Aplicação, MySQL principal/réplica e persistência após reiniciar os containers da Sofia foram validados. O container do Kauã em 3306 não foi alterado.
+- [x] README contém comandos para reproduzir o ambiente e as verificações.
+
+## 16. Autoria
+
+- [x] Commits preexistentes mantêm as autorias de Sofia, Fabiana e Juliano; contribuições alheias não foram atribuídas a Sofia.
+- [x] Identidade local Git é `Sofia Emanuelli Perotti Schweigert <sschweigert@alunos.utfpr.edu.br>`. O endereço está associado à conta no GitHub; não foi possível consultar a lista privada de e-mails verificados com o escopo disponível no CLI.
+- [x] Os quatro commits desta conclusão foram criados com a identidade local de Sofia. A autoria não prova a exigência semanal que falta.
+
+## 17. Critérios de avaliação
+
+- [x] Evolução funcional, estrutura, documentação, qualidade, testes, persistência, infraestrutura, colaboração e autoria têm evidências, conforme os itens acima e `docs/evidencias/validacao-final.md`.
+- [ ] O critério quantitativo de commits próprios semanais continua não atendido.
+- [ ] A publicação dos commits locais no GitHub está pendente de autorização para push.
+
+## 18. Entrega
+
+- [x] Repositório individual existente: `SofiaSchweigert/gqs-cadastro-pessoas`.
+- [ ] Publicar a branch `integracao/projeto-final` no GitHub para disponibilizar as mudanças desta conclusão.
+- [ ] Relatório técnico em PDF: entrega obrigatória do enunciado, deliberadamente adiada até o recebimento do modelo visual solicitado. Nenhum PDF foi gerado.
+
+## 19. Disposições finais
+
+- [x] Não foram fabricados commits, datas, autoria, atividades semanais ou resultados.
+- [x] Replicação MySQL mantida como evidência adicional; Selenium e JMeter não foram tratados como requisitos.
+
+## Próximas ações
+
+1. Obter autorização para publicar a branch local no GitHub.
+2. Receber o modelo visual e então preparar o relatório PDF com os fatos e limitações aqui registrados.
+3. Manter a ressalva do requisito de 17 semanas; não é possível suprir retroativamente a ausência de evidências sem registros autênticos.
