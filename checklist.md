@@ -41,7 +41,7 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 - [x] Histórico original, autores e datas foram preservados; alterações de Sofia são distinguidas das contribuições de colegas e docente.
 - [x] `main` e `backup/pre-implementacao-20261130` permanecem no baseline `60a435e`; as alterações desta conclusão estão separadas em `integracao/projeto-final`.
 - [x] Commits e PRs anteriores estão relacionados à implementação e às evidências.
-- [ ] Os quatro commits desta conclusão ainda não foram publicados no GitHub; a branch de integração não aparece entre as branches remotas.
+- [ ] A branch local `integracao/projeto-final` ainda não foi publicada no GitHub; nenhuma branch remota com esse nome existe.
 
 ## 15. Funcionamento e reprodutibilidade
 
@@ -55,7 +55,7 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 
 - [x] Commits preexistentes mantêm as autorias de Sofia, Fabiana e Juliano; contribuições alheias não foram atribuídas a Sofia.
 - [x] Identidade local Git é `Sofia Emanuelli Perotti Schweigert <sschweigert@alunos.utfpr.edu.br>`. O endereço está associado à conta no GitHub; não foi possível consultar a lista privada de e-mails verificados com o escopo disponível no CLI.
-- [x] Os quatro commits desta conclusão foram criados com a identidade local de Sofia. A autoria não prova a exigência semanal que falta.
+- [x] Os commits desta conclusão foram criados com a identidade local de Sofia. A autoria não prova a exigência semanal que falta.
 
 ## 17. Critérios de avaliação
 
