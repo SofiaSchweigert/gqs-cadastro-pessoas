@@ -2,6 +2,7 @@
 
 from cadastro import CadastroPessoas
 
+
 def test_cadastrar_pessoa():
     """Confere armazenamento e quantidade."""
     cadastro = CadastroPessoas()
@@ -26,3 +27,27 @@ def test_buscar_por_nome():
     assert encontrada.getNome() == "Ana"
     assert encontrada.getIdade() == 20
     assert encontrada.getEmail() == "ana@example.com"
+
+
+def test_alterar_pessoa():
+    """Verifica a alteração e o armazenamento dos novos dados."""
+    cadastro = CadastroPessoas()
+    cadastro.cadastrar("Ana", 20, "ana@example.com")
+
+    alterada = cadastro.alterar(
+        "Ana",
+        "Maria",
+        25,
+        "maria@example.com"
+    )
+
+    assert alterada is not None
+    assert cadastro.buscarPorNome("Ana") is None
+
+    encontrada = cadastro.buscarPorNome("Maria")
+
+    assert encontrada is not None
+    assert encontrada.getNome() == "Maria"
+    assert encontrada.getIdade() == 25
+    assert encontrada.getEmail() == "maria@example.com"
+    assert len(cadastro.listar()) == 1
