@@ -111,4 +111,4 @@ Os commits originais e suas datas/autorias foram preservados. Os registros hist�
 
 ## Estado da entrega
 
-O relatório técnico foi gerado em `docs/Relatorio_Tecnico_GQS.pdf` a partir do histórico e das evidências deste repositório. O [checklist final](./checklist.md) diferencia requisitos atendidos, não comprovados e pendentes, incluindo a ressalva verificável sobre os commits das 17 semanas.
+O relatório técnico foi gerado em `docs/Relatorio_Tecnico_GQS.pdf` a partir do histórico e das evidências deste repositório. A branch [`integracao/projeto-final`](https://github.com/SofiaSchweigert/gqs-cadastro-pessoas/tree/integracao/projeto-final) foi publicada no GitHub. O [checklist final](./checklist.md) diferencia requisitos atendidos, não comprovados e pendentes, incluindo a ressalva verificável sobre os commits das 17 semanas.

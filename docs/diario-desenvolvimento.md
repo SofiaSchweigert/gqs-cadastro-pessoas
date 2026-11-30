@@ -28,3 +28,10 @@ Esta entrada descreve somente o trabalho realizado nesta sessão; não é evidê
 - Extraí e recortei as duas capturas originais do JMeter para remover a página de perfil ao fundo, mantendo visíveis o relatório agregado, as amostras e as métricas. As imagens estão em `docs/evidencias/imagens/`.
 - Gerei o relatório técnico próprio em `docs/Relatorio_Tecnico_GQS.pdf`, com procedimentos reproduzíveis, resultados de qualidade e MySQL, histórico, colaboração, escopo do Selenium e a limitação dos commits semanais.
 - O PDF não transforma as lacunas de evidência das 17 semanas em requisito atendido. Nenhuma senha, token ou `.env` foi incluído no relatório ou nos arquivos selecionados para publicação.
+
+## 2026-11-30 — validação final e publicação
+
+- Validei o PDF final com 14 páginas, conferi os elementos textuais e confirmei que a cópia em Downloads tem o mesmo SHA-256 do arquivo versionado.
+- Reexecutei PyTest (31 aprovados, 1 integração MySQL ignorado no conjunto padrão), Pylint (10,00/10), RADON (49 blocos, média 2,20, todos os módulos com MI A) e pre-commit; todos passaram.
+- Confirmei a identidade local de Sofia e que `.env` permanece ignorado e fora do commit. O primeiro push da branch `integracao/projeto-final` publicou o commit `abba718`; o SHA remoto conferiu com o local.
+- A contagem histórica atual é 12 commits individuais atribuídos a Sofia em duas datas (11/11 e 30/11/2026), sem evidência para as 17 semanas. Nenhuma data ou autoria anterior foi reescrita.

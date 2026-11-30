@@ -14,7 +14,7 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 ## 10. Histórico semanal de commits — NÃO ATENDIDO
 
 - [ ] Mínimo de um commit próprio em cada uma das 17 semanas letivas.
-- Evidência observável antes desta atualização documental: a branch local continha nove commits individuais não-merge de Sofia: cinco históricos (um datado de 11/11/2026 e quatro de 30/11/2026) e quatro da conclusão técnica, todos em 30/11/2026. Os commits documentais desta revisão também são datados de 30/11/2026 e não comprovam semanas anteriores. Não há evidência no histórico disponível para 17 semanas distintas.
+- Evidência observável após esta atualização: há 13 commits individuais não-merge atribuídos a Sofia, em duas datas (um em 11/11/2026 e doze em 30/11/2026). O relatório foi fechado antes do commit `abba718`, quando o snapshot registrava 11; o commit do relatório e esta atualização final são posteriores e mantêm a data real de 30/11. Mesmo considerando todo o histórico individual verificável, não há evidência de atividade em 17 semanas distintas.
 - Commits de Fabiana, do professor Juliano e merges de integração não foram contabilizados como commits próprios de atividade semanal.
 - O requisito não pode ser corrigido honestamente após o período letivo por commits retroativos ou artificiais. Nenhum histórico foi reescrito.
 
@@ -41,7 +41,7 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 - [x] Histórico original, autores e datas foram preservados; alterações de Sofia são distinguidas das contribuições de colegas e docente.
 - [x] `main` e `backup/pre-implementacao-20261130` permanecem no baseline `60a435e`; as alterações desta conclusão estão separadas em `integracao/projeto-final`.
 - [x] Commits e PRs anteriores estão relacionados à implementação e às evidências.
-- [ ] A branch local `integracao/projeto-final` ainda não foi publicada no GitHub; nenhuma branch remota com esse nome existe.
+- [x] A branch `integracao/projeto-final` foi publicada em `origin`; o SHA remoto foi conferido após o push.
 
 ## 15. Funcionamento e reprodutibilidade
 
@@ -61,12 +61,12 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 
 - [x] Evolução funcional, estrutura, documentação, qualidade, testes, persistência, infraestrutura, colaboração e autoria têm evidências, conforme os itens acima e `docs/evidencias/validacao-final.md`.
 - [ ] O critério quantitativo de commits próprios semanais continua não atendido.
-- [ ] A publicação dos commits locais no GitHub está pendente de autorização para push.
+- [x] Os commits de conclusão foram publicados na branch `integracao/projeto-final` do repositório da Sofia.
 
 ## 18. Entrega
 
 - [x] Repositório individual existente: `SofiaSchweigert/gqs-cadastro-pessoas`.
-- [ ] Publicar a branch `integracao/projeto-final` no GitHub para disponibilizar as mudanças desta conclusão.
+- [x] Publicar a branch `integracao/projeto-final` no GitHub; o SHA remoto foi confirmado.
 - [x] Relatório técnico em PDF gerado em `docs/Relatorio_Tecnico_GQS.pdf`, com identidade visual própria, fontes de evidência da Sofia, procedimentos de reprodução e resultados JMeter complementares.
 - [x] Capturas autênticas do relatório JMeter foram incluídas em `docs/evidencias/imagens/`, sem expor o conteúdo da página de perfil ao fundo.
 
@@ -77,5 +77,4 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 
 ## Próximas ações
 
-1. Publicar a branch `integracao/projeto-final` no GitHub e verificar o commit remoto.
-2. Manter a ressalva do requisito de 17 semanas; não é possível suprir retroativamente a ausência de evidências sem registros autênticos.
+1. Manter a ressalva do requisito de 17 semanas; não é possível suprir retroativamente a ausência de evidências sem registros autênticos.
