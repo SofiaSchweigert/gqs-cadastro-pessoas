@@ -1,16 +1,28 @@
 services:
   principal:
     image: mysql:8.4.13
-    command: [
-      "--server-id=1", "--log-bin=mysql-bin", "--binlog-format=ROW",
-      "--gtid-mode=ON", "--enforce-gtid-consistency=ON",
-      "--skip-name-resolve=ON"
-    ]
+    container_name: sofia-gqs-mysql-principal
+    command:
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --skip-name-resolve=ON
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    ports: ["127.0.0.1:3311:3306"]
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-cadastro}
+      MYSQL_USER: ${MYSQL_USER:-cadastro_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?MYSQL_PASSWORD must be set}
+      MYSQL_REPLICATION_USER: ${MYSQL_REPLICATION_USER:-replicator}
+      MYSQL_REPLICATION_PASSWORD: ${MYSQL_REPLICATION_PASSWORD:?MYSQL_REPLICATION_PASSWORD must be set}
+    ports:
+      - "127.0.0.1:3311:3306"
     volumes:
       - principal-data:/var/lib/mysql
+      - ./infra/mysql/primary-init.sh:/docker-entrypoint-initdb.d/10-create-replication-user.sh:ro
+    networks:
+      - sofia-gqs
     healthcheck:
       test:
         - CMD-SHELL
@@ -23,17 +35,29 @@ services:
 
   replica:
     image: mysql:8.4.13
-    command: [
-      "--server-id=2", "--relay-log=relay-bin", "--relay-log-recovery=ON",
-      "--log-bin=mysql-bin", "--log-replica-updates=ON", "--binlog-format=ROW",
-      "--gtid-mode=ON", "--enforce-gtid-consistency=ON",
-      "--skip-name-resolve=ON"
-    ]
+    container_name: sofia-gqs-mysql-replica
+    command:
+      - --server-id=2
+      - --relay-log=relay-bin
+      - --relay-log-recovery=ON
+      - --log-bin=mysql-bin
+      - --log-replica-updates=ON
+      - --binlog-format=ROW
+      - --gtid-mode=ON
+      - --enforce-gtid-consistency=ON
+      - --skip-name-resolve=ON
+      - --read-only=ON
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    ports: ["127.0.0.1:3312:3306"]
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD must be set}
+      MYSQL_REPLICATION_USER: ${MYSQL_REPLICATION_USER:-replicator}
+      MYSQL_REPLICATION_PASSWORD: ${MYSQL_REPLICATION_PASSWORD:?MYSQL_REPLICATION_PASSWORD must be set}
+    ports:
+      - "127.0.0.1:3312:3306"
     volumes:
       - replica-data:/var/lib/mysql
+      - ./infra/mysql/replica-init.sh:/docker-entrypoint-initdb.d/10-configure-replica.sh:ro
+    networks:
+      - sofia-gqs
     depends_on:
       principal:
         condition: service_healthy
@@ -49,4 +73,11 @@ services:
 
 volumes:
   principal-data:
+    name: sofia-gqs-mysql-principal-data
   replica-data:
+    name: sofia-gqs-mysql-replica-data
+
+networks:
+  sofia-gqs:
+    name: sofia-gqs-network
+    driver: bridge
