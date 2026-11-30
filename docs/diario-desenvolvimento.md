@@ -20,3 +20,11 @@ Esta entrada descreve somente o trabalho realizado nesta sessão; não é evidê
 - Consultei os PRs no GitHub. A contribuição de Sofia no PR #1 do repositório de Fabiana tem revisão `APPROVED` por Fabiana e foi integrada; o PR #2 de Fabiana no repositório da Sofia foi integrado sem reviews registradas.
 - Comparei o requisito de um commit próprio em cada uma das 17 semanas com o histórico observável. No momento da comparação, antes do commit documental desta revisão, a branch local tinha nove commits individuais de Sofia em duas datas (11/11 e 30/11/2026), sem evidência para as 17 semanas. Não criei commits retroativos nem alterei o histórico.
 - Atualizei README, CONTRIBUTING, checklist e evidências para registrar conformidades, exclusões de escopo e pendências. A branch final continua local e o PDF permanece aguardando o modelo visual.
+
+## 2026-11-30 — relatório técnico e resultados complementares de desempenho
+
+- Consultei o relatório técnico do Kauã somente para referência visual (paleta azul-marinho/verde-petróleo, organização de seções, tabelas e cabeçalho/rodapé); o conteúdo, os resultados e o histórico deste documento são exclusivamente da Sofia.
+- Li o PDF `Relatorio_JMeter_Sofia_ABNT.docx.pdf` fornecido pela estudante. Transcrevi suas 24 medições de SELECT/INSERT para duas cargas e incluí a interpretação e as limitações sem atribuir esses números a um novo teste.
+- Extraí e recortei as duas capturas originais do JMeter para remover a página de perfil ao fundo, mantendo visíveis o relatório agregado, as amostras e as métricas. As imagens estão em `docs/evidencias/imagens/`.
+- Gerei o relatório técnico próprio em `docs/Relatorio_Tecnico_GQS.pdf`, com procedimentos reproduzíveis, resultados de qualidade e MySQL, histórico, colaboração, escopo do Selenium e a limitação dos commits semanais.
+- O PDF não transforma as lacunas de evidência das 17 semanas em requisito atendido. Nenhuma senha, token ou `.env` foi incluído no relatório ou nos arquivos selecionados para publicação.

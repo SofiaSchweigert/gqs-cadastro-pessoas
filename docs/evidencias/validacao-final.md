@@ -63,11 +63,51 @@ Os scripts Selenium foram executados como artefatos de exercícios independentes
 
 Esses scripts não automatizam a aplicação de cadastro, que é executada em terminal.
 
+## Apache JMeter — evidência complementar
+
+Fonte: PDF fornecido pela estudante, `Relatorio_JMeter_Sofia_ABNT.docx.pdf` (3 páginas), que descreve 24 medições do Relatório Agregado do Apache JMeter e inclui capturas da interface. As duas capturas abaixo foram extraídas do documento e recortadas para mostrar apenas a janela do JMeter; não são capturas produzidas nesta validação.
+
+Metodologia declarada na fonte: operações JDBC `SELECT` e `INSERT`; experimento A mantém 50 loops por thread; experimento B mantém 500 operações por teste distribuídas conforme o número de threads; tempo de inicialização (ramp-up) de 1 segundo. Cada operação tem seis configurações por experimento, totalizando 24 medições. O documento declara 0% de erros em todas elas.
+
+### SELECT
+
+| Threads | A: média (ms) | A: vazão (req/s) | B: loops | B: média (ms) | B: vazão (req/s) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 909,1 | 500 | 0 | 2.252,3 |
+| 5 | 0 | 288,7 | 100 | 0 | 588,2 |
+| 10 | 0 | 526,9 | 50 | 0 | 530,8 |
+| 25 | 3 | 1.032,2 | 20 | 1 | 505,6 |
+| 50 | 0 | 2.465,5 | 10 | 1 | 503,0 |
+| 100 | 0 | 4.878,0 | 5 | 2 | 499,5 |
+
+### INSERT
+
+| Threads | A: média (ms) | A: vazão (req/s) | B: loops | B: média (ms) | B: vazão (req/s) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 7 | 125,6 | 500 | 7 | 139,9 |
+| 5 | 10 | 195,0 | 100 | 11 | 268,0 |
+| 10 | 12 | 334,4 | 50 | 11 | 344,8 |
+| 25 | 16 | 741,4 | 20 | 13 | 407,5 |
+| 50 | 20 | 1.295,3 | 10 | 13 | 458,3 |
+| 100 | 19 | 2.594,7 | 5 | 16 | 477,6 |
+
+Na carga A, SELECT atingiu 4.878,0 req/s com 100 threads; INSERT atingiu 2.594,7 req/s. Na concorrência B, a vazão de SELECT caiu de 2.252,3 para 499,5 req/s entre 1 e 100 threads, enquanto INSERT subiu de 139,9 para 477,6 req/s. Médias `0 ms` são o arredondamento apresentado no relatório, não duração nula. O ramp-up curto pode afetar particularmente medições breves.
+
+O relatório entregue não preserva os arquivos brutos JTL nem identifica detalhadamente o host, os recursos de hardware, a configuração completa do banco ou uma relação verificável com o Compose GTID deste projeto. Por isso, os valores são apresentados como resultados da atividade JMeter fornecida, não como benchmark que possa ser reproduzido ou comparado com a implantação atual. JMeter é evidência suplementar, não requisito obrigatório do enunciado final.
+
+Capturas reais recortadas da janela do relatório agregado:
+
+![JMeter: SELECT, experimento A, 100 threads e 5.000 amostras](imagens/jmeter-select-100-threads.png)
+
+![JMeter: INSERT, experimento B, 100 threads e 500 amostras](imagens/jmeter-insert-100-threads.png)
+
+Os recortes preservam as métricas exibidas pelo JMeter (inclusive `0.00%` de erro) e omitem apenas a página de perfil que aparecia atrás da janela do aplicativo na captura original.
+
 ## Enunciado oficial, colaboração e itens não comprováveis
 
 - O enunciado completo foi consultado em `C:\Users\Usuário\Downloads\Enunciado_Oficial_Projeto_Integrador_GQS.md`; não está dentro da raiz do repositório. Sua atualização final exclui Selenium da entrega e não lista JMeter como requisito obrigatório.
 - `SofiaSchweigert/gqs-cadastro-pessoas#2`: PR de Fabiana para persistência MySQL, integrado na `main`; sem reviews registradas nesse PR.
 - `fabilorensoni/gqs-cadastro-pessoas#1`: PR de Sofia enviado a partir do repositório/fork de Sofia, integrado em 11/11/2026 e revisado `APPROVED` por `fabilorensoni`.
-- Antes desta atualização documental, a branch local continha nove commits individuais não-merge de Sofia, datados em 11/11 e 30/11/2026. Os commits documentais desta revisão também são de 30/11 e não suprem as semanas sem evidência; nenhum registro foi retrodatado e nenhuma contribuição de colegas ou docente foi contabilizada como própria.
-- Os quatro commits da conclusão técnica ainda não aparecem em branch remota; nenhuma operação de push foi realizada.
-- Nenhum relatório PDF foi gerado.
+- No ponto de auditoria usado para esta entrega, a branch local contém 11 commits individuais não-merge de Sofia, datados em 11/11 (um) e 30/11/2026 (dez), além dos merges históricos de integração. A distribuição não comprova um commit próprio em cada uma das 17 semanas; nenhum registro foi retrodatado e nenhuma contribuição de colegas ou docente foi contabilizada como própria.
+- O estado de publicação da branch é registrado no checklist e atualizado após a confirmação do push.
+- O relatório técnico foi gerado em `docs/Relatorio_Tecnico_GQS.pdf`. O atendimento do histórico das 17 semanas continua não comprovado; o PDF não o apresenta como concluído.

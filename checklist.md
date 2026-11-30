@@ -9,7 +9,7 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 - [x] DAO/repositórios em memória e MySQL, Docker Compose e replicação MySQL configurados; replicação GTID documentada como evidência adicional.
 - [x] Git/GitHub, branches, integração e colaboração evidenciados por histórico e PRs existentes.
 - [x] Selenium explicitamente excluído do escopo da entrega final; os scripts anteriores permanecem no repositório, mas não são critério de atendimento.
-- [x] JMeter não aparece como requisito obrigatório no enunciado final. Nenhum plano ou resultado JMeter é alegado.
+- [x] JMeter não aparece como requisito obrigatório no enunciado final; a atividade entregue pela estudante foi registrada como evidência complementar, sem apresentá-la como requisito do aplicativo.
 
 ## 10. Histórico semanal de commits — NÃO ATENDIDO
 
@@ -67,7 +67,8 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 
 - [x] Repositório individual existente: `SofiaSchweigert/gqs-cadastro-pessoas`.
 - [ ] Publicar a branch `integracao/projeto-final` no GitHub para disponibilizar as mudanças desta conclusão.
-- [ ] Relatório técnico em PDF: entrega obrigatória do enunciado, deliberadamente adiada até o recebimento do modelo visual solicitado. Nenhum PDF foi gerado.
+- [x] Relatório técnico em PDF gerado em `docs/Relatorio_Tecnico_GQS.pdf`, com identidade visual própria, fontes de evidência da Sofia, procedimentos de reprodução e resultados JMeter complementares.
+- [x] Capturas autênticas do relatório JMeter foram incluídas em `docs/evidencias/imagens/`, sem expor o conteúdo da página de perfil ao fundo.
 
 ## 19. Disposições finais
 
@@ -76,6 +77,5 @@ Base: leitura integral de `Enunciado_Oficial_Projeto_Integrador_GQS.md`, encontr
 
 ## Próximas ações
 
-1. Obter autorização para publicar a branch local no GitHub.
-2. Receber o modelo visual e então preparar o relatório PDF com os fatos e limitações aqui registrados.
-3. Manter a ressalva do requisito de 17 semanas; não é possível suprir retroativamente a ausência de evidências sem registros autênticos.
+1. Publicar a branch `integracao/projeto-final` no GitHub e verificar o commit remoto.
+2. Manter a ressalva do requisito de 17 semanas; não é possível suprir retroativamente a ausência de evidências sem registros autênticos.

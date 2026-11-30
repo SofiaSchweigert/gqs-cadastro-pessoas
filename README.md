@@ -90,11 +90,15 @@ Confirme `Replica_IO_Running: Yes`, `Replica_SQL_Running: Yes` e `Auto_Position:
 
 ## Escopo das automações independentes
 
-O enunciado final exclui os exercícios independentes de Selenium do escopo desta entrega. Os scripts já existentes são preservados como artefatos anteriores, mas não testam o Cadastro de Pessoas e não são requisito de validação do projeto. Apache JMeter também não consta entre os requisitos finais; nenhum teste ou resultado JMeter é declarado.
+O enunciado final exclui os exercícios independentes de Selenium do escopo desta entrega. Os scripts já existentes são preservados como artefatos anteriores, mas não testam o Cadastro de Pessoas e não são requisito de validação do projeto. Apache JMeter também não consta entre os requisitos finais; a atividade entregue pela estudante é apresentada apenas como evidência complementar na seção seguinte.
 
 ## Resultados desta validação
 
-Os resultados observados nesta conclusão estão registrados em [docs/evidencias/validacao-final.md](./docs/evidencias/validacao-final.md). Incluem Pytest, Pylint, Radon, pre-commit, os estados reais da réplica e a persistência após reiniciar os serviços. Os resultados Selenium são mantidos apenas como registro suplementar de exercícios fora do escopo final.
+O [relatório técnico em PDF](./docs/Relatorio_Tecnico_GQS.pdf) apresenta a evolução, os procedimentos de reprodução, os resultados de qualidade e a evidência complementar de JMeter. Os resultados de testes e MySQL também estão detalhados em [docs/evidencias/validacao-final.md](./docs/evidencias/validacao-final.md). Os resultados Selenium são mantidos apenas como registro suplementar de exercícios fora do escopo final.
+
+## Evidência complementar de desempenho
+
+O documento de atividade de Apache JMeter fornecido pela estudante registra 24 medições das operações SELECT e INSERT em dois experimentos, com 0% de erros reportados. As tabelas transcritas e recortes das capturas originais do JMeter estão em `docs/evidencias/validacao-final.md` e `docs/evidencias/imagens/`. JMeter não é um requisito expresso do enunciado final; os resultados são suplementares e não substituem o teste funcional nem constituem uma medição reproduzível da configuração atual do Docker.
 
 ## Colaboração e histórico
 
@@ -107,4 +111,4 @@ Os commits originais e suas datas/autorias foram preservados. Os registros hist�
 
 ## Estado da entrega
 
-As alterações desta conclusão estão na branch local `integracao/projeto-final`; ela ainda não foi enviada ao GitHub e, portanto, não aparece no repositório remoto. O relatório técnico em PDF é uma entrega obrigatória, mas permanece pendente até o recebimento do modelo visual solicitado. O [checklist final](./checklist.md) diferencia itens atendidos, não comprovados e pendentes.
+O relatório técnico foi gerado em `docs/Relatorio_Tecnico_GQS.pdf` a partir do histórico e das evidências deste repositório. O [checklist final](./checklist.md) diferencia requisitos atendidos, não comprovados e pendentes, incluindo a ressalva verificável sobre os commits das 17 semanas.
