@@ -1,10 +1,20 @@
 """Interface do sistema de cadastro de pessoas."""
 
 from cadastro import CadastroPessoas
+from pessoa import Pessoa
 from repositorio_pessoas_mysql import RepositorioPessoasMySQL
 
 
-def exibir_menu():
+def _ler_inteiro(mensagem: str) -> int:
+    """Solicita um numero inteiro e repete diante de entrada nao numerica."""
+    while True:
+        try:
+            return int(input(mensagem))
+        except ValueError:
+            print("Entrada invalida. Informe um numero inteiro.")
+
+
+def exibir_menu() -> int:
     """Exibe o menu principal."""
     print("=========================")
     print(" CADASTRO DE PESSOAS")
@@ -16,16 +26,20 @@ def exibir_menu():
     print("5 - Avaliar cadastro")
     print("6 - Sair")
 
-    return int(input("Escolha uma opcao: "))
+    return _ler_inteiro("Escolha uma opcao: ")
 
 
-def cadastrar_pessoa(cadastro):
+def cadastrar_pessoa(cadastro: CadastroPessoas) -> None:
     """Cadastra uma nova pessoa."""
     nome = input("Informe o nome: ")
-    idade = int(input("Informe a idade: "))
+    idade = _ler_inteiro("Informe a idade: ")
     email = input("Informe o email: ")
 
-    cadastro.cadastrar(nome, idade, email)
+    try:
+        cadastro.cadastrar(nome, idade, email)
+    except ValueError as erro:
+        print(f"Dados invalidos: {erro}")
+        return
 
     if idade >= 18:
         print("Situacao: Maior de idade")
@@ -33,22 +47,22 @@ def cadastrar_pessoa(cadastro):
         print("Situacao: Menor de idade")
 
 
-def exibir_pessoa(pessoa):
+def exibir_pessoa(pessoa: Pessoa) -> None:
     """Exibe os dados de uma pessoa."""
-    print("Nome: " + pessoa.getNome())
-    print("Idade: " + str(pessoa.getIdade()))
-    print("Email: " + pessoa.getEmail())
+    print("Nome: " + pessoa.get_nome())
+    print("Idade: " + str(pessoa.get_idade()))
+    print("Email: " + pessoa.get_email())
 
-    if pessoa.getIdade() >= 18:
+    if pessoa.get_idade() >= 18:
         print("Situacao: Maior de idade")
     else:
         print("Situacao: Menor de idade")
 
 
-def consultar_pessoa(cadastro):
+def consultar_pessoa(cadastro: CadastroPessoas) -> None:
     """Consulta uma pessoa pelo nome."""
     procurado = input("Nome para consulta: ")
-    pessoa = cadastro.buscarPorNome(procurado)
+    pessoa = cadastro.buscar_por_nome(procurado)
 
     if pessoa is None:
         print("Nao encontrado")
@@ -56,24 +70,28 @@ def consultar_pessoa(cadastro):
         exibir_pessoa(pessoa)
 
 
-def alterar_pessoa(cadastro):
+def alterar_pessoa(cadastro: CadastroPessoas) -> None:
     """Altera os dados de uma pessoa."""
     procurado = input("Nome para alterar: ")
-    pessoa = cadastro.buscarPorNome(procurado)
+    pessoa = cadastro.buscar_por_nome(procurado)
 
     if pessoa is None:
         print("Nao encontrado")
     else:
         novo_nome = input("Novo nome: ")
-        novo_idade = int(input("Nova idade: "))
+        nova_idade = _ler_inteiro("Nova idade: ")
         novo_email = input("Novo email: ")
 
-        pessoa_alterada = cadastro.alterar(
-            procurado,
-            novo_nome,
-            novo_idade,
-            novo_email
-        )
+        try:
+            pessoa_alterada = cadastro.alterar(
+                procurado,
+                novo_nome,
+                nova_idade,
+                novo_email
+            )
+        except ValueError as erro:
+            print(f"Dados invalidos: {erro}")
+            return
 
         if pessoa_alterada is not None:
             print("Pessoa alterada!")
@@ -82,7 +100,7 @@ def alterar_pessoa(cadastro):
             print("Nao foi possivel alterar a pessoa.")
 
 
-def listar_pessoas(cadastro):
+def listar_pessoas(cadastro: CadastroPessoas) -> None:
     """Lista todas as pessoas cadastradas."""
     pessoas = cadastro.listar()
 
@@ -96,7 +114,7 @@ def listar_pessoas(cadastro):
     print("Total: " + str(len(pessoas)))
 
 
-def analisar_faixa_etaria(idade):
+def analisar_faixa_etaria(idade: int) -> None:
     """Analisa a faixa etaria de uma pessoa."""
     if idade < 12:
         print("Faixa etaria: crianca")
@@ -108,7 +126,7 @@ def analisar_faixa_etaria(idade):
         print("Faixa etaria: idoso")
 
 
-def analisar_contato(idade, email):
+def analisar_contato(idade: int, email: str) -> None:
     """Analisa a situacao do contato."""
     if idade >= 18 and "@" in email:
         print("Contato: completo")
@@ -118,9 +136,14 @@ def analisar_contato(idade, email):
         print("Contato: menor de idade")
 
 
-def analisar_email(email):
+def analisar_email(email: str) -> None:
     """Analisa o endereco de e-mail."""
-    if "@" not in email:
+    if (
+        email.count("@") != 1
+        or email.startswith("@")
+        or email.endswith("@")
+        or any(caractere.isspace() for caractere in email)
+    ):
         print("E-mail invalido")
     elif email.endswith("@gmail.com"):
         print("Provedor: Gmail")
@@ -130,23 +153,23 @@ def analisar_email(email):
         print("Provedor: outro")
 
 
-def analisar_pessoa(cadastro):
+def analisar_pessoa(cadastro: CadastroPessoas) -> None:
     """Analisa os dados de uma pessoa."""
     procurado = input("Nome para analisar: ")
-    pessoa = cadastro.buscarPorNome(procurado)
+    pessoa = cadastro.buscar_por_nome(procurado)
 
     if pessoa is None:
         print("Pessoa nao encontrada")
     else:
-        analisar_faixa_etaria(pessoa.getIdade())
-        analisar_email(pessoa.getEmail())
+        analisar_faixa_etaria(pessoa.get_idade())
+        analisar_email(pessoa.get_email())
         analisar_contato(
-            pessoa.getIdade(),
-            pessoa.getEmail()
+            pessoa.get_idade(),
+            pessoa.get_email()
         )
 
 
-def executar():
+def executar() -> None:
     """Executa o menu principal da aplicacao."""
     cadastro = CadastroPessoas(RepositorioPessoasMySQL())
     op = 0

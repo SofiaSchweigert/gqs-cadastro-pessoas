@@ -1,25 +1,33 @@
 
+"""Repositorio em memoria para testes e execucoes locais."""
+
 from repositorio_pessoas import RepositorioPessoas
+from pessoa import Pessoa
 
 
 class RepositorioPessoasMemoria(RepositorioPessoas):
+    """Armazena pessoas em uma lista durante a execucao."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.__pessoas = []
 
-    def cadastrar(self, pessoa):
+    def cadastrar(self, pessoa: Pessoa) -> None:
+        """Adiciona uma pessoa ao repositorio."""
         self.__pessoas.append(pessoa)
 
-    def buscar(self, nome):
+    def buscar(self, nome: str) -> Pessoa | None:
+        """Retorna a primeira pessoa com o nome informado."""
         for pessoa in self.__pessoas:
-            if pessoa.getNome() == nome:
+            if pessoa.get_nome() == nome:
                 return pessoa
         return None
 
-    def listar(self):
-        return self.__pessoas
+    def listar(self) -> list[Pessoa]:
+        """Retorna uma copia da lista de pessoas."""
+        return self.__pessoas.copy()
 
-    def alterar(self, nome, nova_pessoa):
+    def alterar(self, nome: str, nova_pessoa: Pessoa) -> bool:
+        """Substitui os dados da pessoa identificada pelo nome."""
         pessoa = self.buscar(nome)
 
         if pessoa is None:
